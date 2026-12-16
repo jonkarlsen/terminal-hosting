@@ -14,10 +14,14 @@ No secrets are committed here.
 
 - `nginx/terminal.conf.in` — nginx server template, rendered locally to
   `nginx/terminal.local.conf` and symlinked into `/etc/nginx/sites-enabled/terminal`.
+- `zellij/config.kdl` — Zellij config with the green-on-black theme, full pane
+  frames, simplified UI and web-client settings.
 - `systemd/zellij-web.service` — user service for `zellij web --start` on
   `127.0.0.1:8082`.
-- `scripts/install.sh` — installs the service, renders nginx config, writes the
-  auto-login shim, auth snippet and htpasswd.
+- `scripts/install-zellij.sh` — downloads a verified Zellij release with
+  web-server support to `~/.local/bin/zellij`.
+- `scripts/install.sh` — installs the same config, service, renders nginx
+  config, writes the auto-login shim, auth snippet and htpasswd.
 - `scripts/dns.sh` — creates or updates the LAN A record through the Cloudflare
   API.
 - `Makefile` — `make install`, `make dns`, `make check`.
@@ -43,8 +47,10 @@ CLOUDFLARE_API_TOKEN=...
 Cloudflare API token permissions: **Zone → DNS → Edit**, optionally
 **Zone → Zone → Read** for zone lookup, limited to that zone.
 
-Install Zellij with web-server support (not `zellij-no-web`) at
-`~/.local/bin/zellij`, or set `ZELLIJ_BIN`.
+`make install-zellij` downloads Zellij **0.46.1** by default (override with
+`ZELLIJ_VERSION=...` or force reinstall with `FORCE=1`) to
+`~/.local/bin/zellij`. `make install` runs it automatically if Zellij is
+missing, then installs the config at `~/.config/zellij/config.kdl`.
 
 ## Install
 

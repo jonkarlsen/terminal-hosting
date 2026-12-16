@@ -55,7 +55,9 @@ fi
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 
-# 1. Persistent Zellij web server.
+# 1. Zellij config and persistent web server.
+install -d "$HOME/.config/zellij"
+install -m 644 "$ROOT/zellij/config.kdl" "$HOME/.config/zellij/config.kdl"
 install -d "$HOME/.config/systemd/user"
 install -m 644 "$ROOT/systemd/zellij-web.service" "$SYSTEMD_UNIT"
 systemctl --user daemon-reload

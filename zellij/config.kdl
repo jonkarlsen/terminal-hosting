@@ -1,0 +1,167 @@
+web_sharing "on"
+simplified_ui true
+theme "green-on-black"
+
+pane_frames true
+pane_frame_style "full"
+scroll_buffer_size 10000
+
+ui {
+    pane_frames {
+        rounded_corners false
+        border_style "single"
+        floating_border_style "single"
+    }
+}
+
+web_client {
+    font "FiraCode Nerd Font, monospace"
+    cursor_style "block"
+    cursor_blink false
+    cursor_inactive_style "outline"
+    theme {
+        background 0 0 0
+        foreground 0 255 0
+        cursor 0 255 0
+        cursor_accent 0 255 0
+        selection_background 0 255 0
+        selection_foreground 0 0 0
+    }
+}
+
+themes {
+    green-on-black {
+        text_unselected {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        text_selected {
+            base 0 0 0
+            background 0 255 0
+            emphasis_0 0 0 0
+            emphasis_1 0 68 0
+            emphasis_2 0 136 0
+            emphasis_3 0 204 0
+        }
+        ribbon_selected {
+            base 0 0 0
+            background 0 255 0
+            emphasis_0 0 0 0
+            emphasis_1 0 0 0
+            emphasis_2 0 68 0
+            emphasis_3 0 68 0
+        }
+        ribbon_unselected {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        ribbon_hover {
+            base 0 255 0
+            background 0 68 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        table_title {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        table_cell_selected {
+            base 0 0 0
+            background 0 255 0
+            emphasis_0 0 0 0
+            emphasis_1 0 68 0
+            emphasis_2 0 136 0
+            emphasis_3 0 204 0
+        }
+        table_cell_unselected {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        list_selected {
+            base 0 0 0
+            background 0 255 0
+            emphasis_0 0 0 0
+            emphasis_1 0 68 0
+            emphasis_2 0 136 0
+            emphasis_3 0 204 0
+        }
+        list_unselected {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        frame_unselected {
+            base 0 68 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        frame_selected {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        frame_highlight {
+            base 0 204 0
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 0 204 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        exit_code_success {
+            base 0 255 0
+            background 0 0 0
+            emphasis_0 0 204 0
+            emphasis_1 0 0 0
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        exit_code_error {
+            base 255 85 85
+            background 0 0 0
+            emphasis_0 0 255 0
+            emphasis_1 255 85 85
+            emphasis_2 0 136 0
+            emphasis_3 0 68 0
+        }
+        multiplayer_user_colors {
+            player_1 0 255 0
+            player_2 0 220 0
+            player_3 0 190 0
+            player_4 0 160 0
+            player_5 0 130 0
+            player_6 0 100 0
+            player_7 0 70 0
+            player_8 0 255 120
+            player_9 0 200 180
+            player_10 160 255 160
+        }
+    }
+}
