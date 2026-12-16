@@ -1,0 +1,15 @@
+[Unit]
+Description=Zellij web terminal server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=HOME=%h
+ExecStart=%h/.local/bin/zellij web --start
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

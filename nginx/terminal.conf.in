@@ -1,0 +1,59 @@
+# Zellij web terminal on a LAN-only subdomain.
+# Rendered from nginx/terminal.conf.in by scripts/install.sh for the local
+# TERMINAL_HOST value. Plain HTTP on the LAN; do not add the hostname to a
+# public tunnel.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name @TERMINAL_HOST@;
+
+    client_max_body_size 100M;
+
+    # Local auto-login page used when no Zellij session cookie is present.
+    location = /_zellij_autologin.html {
+        include /etc/nginx/snippets/terminal-auth.conf;
+        alias /var/www/html/zellij-autologin.html;
+        default_type text/html;
+        add_header Cache-Control "no-store";
+    }
+
+    location = /_zellij_autologin.js {
+        include /etc/nginx/snippets/terminal-auth.conf;
+        alias /var/www/html/zellij-autologin.js;
+        default_type application/javascript;
+        add_header Cache-Control "no-store";
+    }
+
+    # Login endpoint must bypass the cookie gate; nginx still requires Basic auth.
+    location = /command/login {
+        include /etc/nginx/snippets/terminal-auth.conf;
+        proxy_pass http://127.0.0.1:8082;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        include /etc/nginx/snippets/terminal-auth.conf;
+
+        # Without a Zellij session cookie, authenticate automatically first.
+        if ($cookie_session_token = "") {
+            rewrite ^ /_zellij_autologin.html last;
+        }
+
+        proxy_pass http://127.0.0.1:8082;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}

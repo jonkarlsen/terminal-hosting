@@ -1,0 +1,5 @@
+.env
+host.env
+*.htpasswd
+terminal-auth.conf
+nginx/terminal.local.conf
