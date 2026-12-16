@@ -10,6 +10,8 @@ if [ -f "$ROOT/host.env" ]; then
 fi
 
 TERMINAL_HOST="${TERMINAL_HOST:-}"
+TERMINAL_PORT="${TERMINAL_PORT:-80}"
+TERMINAL_EXTRA_HOSTS="${TERMINAL_EXTRA_HOSTS:-}"
 LAN_USER="${LAN_USER:-opencode}"
 ZELLIJ_BIN="${ZELLIJ_BIN:-}"
 TOKEN_DIR="${TOKEN_DIR:-$HOME/.local/share/terminal-hosting}"
@@ -27,6 +29,14 @@ fi
 case "$TERMINAL_HOST" in
   *[!A-Za-z0-9.-]*|.*|*..*) echo "Invalid TERMINAL_HOST: $TERMINAL_HOST" >&2; exit 1 ;;
 esac
+case "$TERMINAL_PORT" in
+  ''|*[!0-9]*) echo "Invalid TERMINAL_PORT: $TERMINAL_PORT" >&2; exit 1 ;;
+esac
+for extra in $TERMINAL_EXTRA_HOSTS; do
+  case "$extra" in
+    *[!A-Za-z0-9.-]*|.*|*..*) echo "Invalid hostname in TERMINAL_EXTRA_HOSTS: $extra" >&2; exit 1 ;;
+  esac
+done
 if [ -z "$ZELLIJ_BIN" ]; then
   if [ -x "$HOME/.local/bin/zellij" ]; then
     ZELLIJ_BIN="$HOME/.local/bin/zellij"
@@ -134,7 +144,14 @@ else
 fi
 
 # 5. Render host-specific nginx site and reload nginx.
-sed "s/@TERMINAL_HOST@/$TERMINAL_HOST/g" "$ROOT/nginx/terminal.conf.in" > "$ROOT/nginx/terminal.local.conf"
+python3 - "$ROOT/nginx/terminal.conf.in" "$ROOT/nginx/terminal.local.conf" "$TERMINAL_PORT" "$TERMINAL_HOST $TERMINAL_EXTRA_HOSTS" <<'PY'
+import sys
+from pathlib import Path
+template, target, port, names = sys.argv[1:5]
+text = Path(template).read_text()
+text = text.replace("@TERMINAL_PORT@", port).replace("@TERMINAL_SERVER_NAMES@", names.strip())
+Path(target).write_text(text)
+PY
 sudo ln -sfn "$ROOT/nginx/terminal.local.conf" /etc/nginx/sites-enabled/terminal
 sudo nginx -t
 sudo systemctl reload nginx

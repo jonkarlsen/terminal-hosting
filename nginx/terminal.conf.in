@@ -3,9 +3,9 @@
 # TERMINAL_HOST value. Plain HTTP on the LAN; do not add the hostname to a
 # public tunnel.
 server {
-    listen 80;
-    listen [::]:80;
-    server_name @TERMINAL_HOST@;
+    listen @TERMINAL_PORT@;
+    listen [::]:@TERMINAL_PORT@;
+    server_name @TERMINAL_SERVER_NAMES@;
 
     client_max_body_size 100M;
 

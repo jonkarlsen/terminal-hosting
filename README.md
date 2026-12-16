@@ -28,6 +28,9 @@ Create `host.env` on the server (gitignored, `chmod 600`):
 
 ```bash
 TERMINAL_HOST=terminal.example.com
+# Optional: serve on another port and/or answer additional hostnames
+# TERMINAL_PORT=8088
+# TERMINAL_EXTRA_HOSTS=hostname.example.com
 LAN_IP=192.0.2.10
 LAN_USER=opencode
 LAN_PASSWORD=change-me
